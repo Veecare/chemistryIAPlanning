@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IB Chemistry IA Lab Planner</title>
+<style>
+:root{--bg:#eef1f4;--ink:#17212b;--mut:#5a6672;--pap:#fff;--ac:#3b3fc4;--acs:#e6e7fa;--ok:#1f7a4d;--wn:#b45309;--ln:#d3d9e0;--hd:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+header{padding:12px clamp(12px,2.5vw,28px) 0;max-width:100%;margin:0 auto}
+.htop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 14px}
+.hacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+h1{font:600 clamp(22px,3.2vw,32px)/1.15 var(--hd);margin:0 0 2px}
+.byline{font-size:14.5px;font-weight:600;color:var(--ac);margin:2px 0 4px}
+h2{font:600 22px/1.2 var(--hd);margin:0 0 6px}h3{font:600 18px/1.3 var(--hd);margin:20px 0 6px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
+.banner{background:#fff7e6;border-left:4px solid var(--wn);padding:7px 11px;font-size:13.5px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:0 4px 4px 0}
+.banner.sbx{background:#eef3ff;border-left-color:var(--ac)}
+.cfbar{background:#fff7e6;border:1px solid #f0c987;border-radius:4px;padding:9px 12px;margin:8px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+nav{display:flex;gap:2px;flex-wrap:wrap;border-bottom:2px solid var(--ln);margin-top:8px}
+nav button{border:0;background:none;padding:8px 11px;font:inherit;font-size:14.5px;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+nav button.on{color:var(--ink);font-weight:600;border-color:var(--ac)}
+nav button:disabled{opacity:.4;cursor:default}
+main{max-width:100%;margin:0 auto;padding:12px clamp(12px,2.5vw,28px) 28px}
+.card{background:var(--pap);border:1px solid var(--ln);border-radius:6px;padding:16px 18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.pick{text-align:left;font:inherit;background:var(--pap);border:1px solid var(--ln);border-radius:6px;padding:14px;cursor:pointer;color:inherit}
+.pick:hover,.pick:focus-visible{border-color:var(--ac);outline:2px solid var(--acs)}
+.pick b{font:600 17px/1.25 var(--hd);display:block;margin-bottom:5px}
+button.pri{background:var(--ac);color:#fff;border:0;border-radius:4px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.sec{background:var(--pap);color:var(--ac);border:1px solid var(--ac);border-radius:4px;padding:7px 12px;font:inherit;cursor:pointer}
+button.xs{padding:4px 9px;font-size:13px}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acs);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px}
+@media(max-width:680px){.row{grid-template-columns:1fr}}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:10px 0}.sl label{font-size:14px}.sl output{font-variant-numeric:tabular-nums;font-weight:600}.sl input{grid-column:1/3;width:100%;accent-color:var(--ac)}
+textarea,input[type=number],select{width:100%;font:inherit;border:1px solid #aab4bf;border-radius:4px;padding:8px;background:#fff;color:inherit}
+textarea{min-height:76px;resize:vertical}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--ln);border-radius:4px;margin:6px 0;cursor:pointer}
+.opt.on{border-color:var(--ac);background:var(--acs)}.opt input{margin-top:5px}
+.prompt{background:var(--acs);border-radius:4px;padding:10px 12px;margin:10px 0;font-size:15px}
+.res{background:#f6f8fa;border:1px solid var(--ln);border-radius:4px;padding:10px 12px;margin-top:10px;font-variant-numeric:tabular-nums}
+.warn{color:var(--wn);font-size:14px;margin:6px 0}.good{color:var(--ok)}.bad{color:#a32}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border:1px solid var(--ln);padding:5px 8px;text-align:right}th{background:#f1f4f7}td:first-child,th:first-child{text-align:left}
+.tw{overflow-x:auto}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+canvas{width:100%;height:320px;background:#fff;border:1px solid var(--ln);border-radius:4px}
+.bk{text-align:center}.bk svg{width:140px}#liq{transition:fill .9s}
+ul.ck{list-style:none;padding:0;margin:8px 0}ul.ck li{padding:3px 0}
+.pre{white-space:pre-wrap;background:#fff;border:1px solid var(--ln);padding:16px;border-radius:4px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--ac)}.x{margin-right:8px}
+body.compact header{padding:8px 12px 0}
+body.compact h1{font-size:20px}
+body.compact .byline{font-size:13px;margin:1px 0 2px}
+body.compact .sub,body.compact .bnote{display:none}
+body.compact nav{margin-top:4px}
+body.compact nav button{padding:6px 9px;font-size:13.5px}
+body.compact main{padding:10px 12px 20px}
+@media print{header,nav,.np,.cfbar,.banner{display:none}body{background:#fff}}
+</style></head><body>
+<header>
+<div class="htop">
+  <div><h1>IB Chemistry IA Lab Planner</h1><p class="byline">by Vee Kummari</p><p class="mut sub">Test an experiment in a virtual lab, choose your variables, and write a focused research question.</p></div>
+  <div class="hacts np">
+    <button class="sec xs" data-a="expjson" title="Save progress as a JSON file">Export JSON</button>
+    <button class="sec xs" data-a="impjson" title="Restore progress from a JSON file">Import JSON</button>
+    <button class="sec xs" data-a="compact" id="cmpbtn" title="Toggle compact header for embeds">Compact header</button>
+    <input type="file" id="jfile" accept=".json,application/json" style="display:none">
+  </div>
+</div>
+<div class="banner bnote"><span>These simulations use simplified models so you can plan and practise. Your actual IA must be built on <b>your own real experimental data</b>.</span></div>
+<div id="sbxnotice"></div>
+<div id="cfbox"></div>
+<nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+const R8=8.314,arr=(T,E,Tr)=>Math.exp(-E/R8*(1/(T+273.15)-1/(Tr+273.15))),rn=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random()),g=(v,s)=>v*(1+s*rn()),rd=(v,d)=>+(+v).toFixed(d);
+const $=s=>document.querySelector(s),mean=a=>a.reduce((s,v)=>s+v,0)/a.length,sd=a=>a.length<2?0:Math.sqrt(a.reduce((s,v)=>s+(v-mean(a))**2,0)/(a.length-1));
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+const EX=[
+{id:'e1',n:'Citric acid & Rochelle salt catalysis',sk:/peroxide|rochelle|tartrate/,
+ intro:'Cobalt(II) ions catalyse the breakdown of hydrogen peroxide in Rochelle salt solution. The pink solution turns green when the catalytic intermediate forms, fizzes with oxygen, then returns to pink. Citric acid can bind cobalt and slow this down.',
+ think:'Citric acid is a chelating agent. Does the amount of citric acid matter on its own, or only relative to the cobalt present?',
+ P:[{k:'cit',n:'Citric acid concentration',u:'mol dm⁻³',min:0,max:.1,st:.01,d:0},{k:'co',n:'Cobalt(II) chloride concentration',u:'mol dm⁻³',min:.005,max:.05,st:.005,d:.02},{k:'roch',n:'Rochelle salt concentration',u:'mol dm⁻³',min:.05,max:.5,st:.05,d:.2},{k:'h2o2',n:'Hydrogen peroxide concentration',u:'% w/v',min:3,max:15,st:3,d:6},{k:'temp',n:'Temperature',u:'°C',min:40,max:80,st:5,d:70}],
+ D:[{k:'tg',n:'Time for green colour to appear',u:'s'},{k:'tp',n:'Time for pink colour to return',u:'s'}],
+ f:p=>{const s=arr(p.temp,50000,70)*(p.co/.02)**.6*(p.h2o2/6)**.8*(p.roch/.2)**.3/(1+2*p.cit/p.co);return{tg:rd(g(25/s,.04),1),tp:rd(g(220/s,.04),1)}},
+ fr:()=>['#e58aa6','#e58aa6','#3e9d5c','#3e9d5c','#e58aa6'],
+ L:[['Tartrate-cobalt catalysis protocol (ChemEdX)','https://www.google.com/search?q=https://www.chemedx.org/article/pink-to-green-and-back-cobalt-catalyzed-oxidation-tartrate'],['Catalytic activity & inhibition kinetics (NIH)','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7017409/'],['RSC cobalt-catalysed oxidation demonstration','https://www.google.com/search?q=https://rsc.li/3vJqZ7W']]},
+{id:'e2a',n:'Reaction kinetics: H₂O₂ and MnO₂ catalyst',sk:/peroxide|manganese|mno|catalys/,
+ intro:'Manganese(IV) oxide catalyses the decomposition of hydrogen peroxide (25 cm³ sample). Oxygen is collected in a 100 cm³ gas syringe. Temperature, concentration, catalyst mass and particle size (surface area) can all be changed.',
+ think:'Which factor changes collision frequency, which changes the fraction of successful collisions, and which only changes the surface available?',
+ P:[{k:'h2o2',n:'Hydrogen peroxide concentration',u:'mol dm⁻³',min:.2,max:1.5,st:.1,d:.4},{k:'temp',n:'Temperature',u:'°C',min:15,max:60,st:5,d:25},{k:'mass',n:'MnO₂ catalyst mass',u:'g',min:0,max:1,st:.1,d:.2},{k:'size',n:'MnO₂ particle diameter',u:'mm',min:.5,max:5,st:.5,d:1}],
+ D:[{k:'v60',n:'Volume of O₂ collected at 60 s',u:'cm³'},{k:'r0',n:'Initial rate of O₂ production',u:'cm³ s⁻¹',rate:1}],
+ f:p=>{const V=p.h2o2*300,k=.012*arr(p.temp,40000,25)*(.03+p.mass/.2*(1/p.size)**.7);let v=g(V*(1-Math.exp(-60*k)),.03);const w=v>100?'Gas syringe (100 cm³) is full before 60 s.':'';return{v60:rd(Math.min(v,100),1),r0:rd(g(k*V,.04),3),w}},
+ fr:p=>['#e9eef5',mix('#e9eef5','#9aa4b0',Math.min(1,p.mass/.6))],
+ L:[['Nuffield/RSC: Investigating reaction rates','https://www.google.com/search?q=https://edu.rsc.org/experiments/rates-of-reaction/1054.article'],['RSC: Catalysts and reaction rates','https://www.google.com/search?q=https://edu.rsc.org/experiments/catalysts-and-reaction-rates/1076.article']]},
+{id:'e2b',n:'Reaction kinetics: iodine clock',sk:/iodide|persulfate|iodine|clock|thiosulfate/,
+ intro:'Persulfate oxidises iodide to iodine. A fixed amount of thiosulfate removes the iodine until it runs out, then starch turns the solution blue-black. The time to the colour change measures the initial rate.',
+ think:'The clock time is inversely proportional to rate. How could you use this to find the order of reaction with respect to one reactant?',
+ P:[{k:'ki',n:'Potassium iodide concentration',u:'mol dm⁻³',min:.02,max:.2,st:.02,d:.08},{k:'s2o8',n:'Persulfate concentration',u:'mol dm⁻³',min:.02,max:.1,st:.02,d:.04},{k:'temp',n:'Temperature',u:'°C',min:15,max:50,st:5,d:25},{k:'cu',n:'Copper(II) catalyst',u:'drops of 0.1 M CuSO₄',min:0,max:5,st:1,d:0}],
+ D:[{k:'t',n:'Time for blue-black colour to appear',u:'s'},{k:'r',n:'Relative initial rate (1/t)',u:'s⁻¹',rate:1}],
+ f:p=>{const t=g(18*(.08/p.ki)*(.04/p.s2o8)/(arr(p.temp,55000,25)*(1+.6*p.cu)),.05);return{t:rd(t,1),r:rd(1/t,5)}},
+ fr:()=>['#f2f2e8','#f2f2e8','#1d1b3a'],
+ L:[['Iodine clock protocol (LibreTexts)','https://www.google.com/search?q=https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/General_Chemistry_Labs/Online_Chemistry_Lab_Manual/Chem_12_Experiments/04%253A_Kinetics_-_The_Iodine_Clock_Reaction_(Experiment)']]},
+{id:'e3',n:'Back titration: mass of calcium',sk:/calcium|back|hcl|hydrochloric|titrat/,
+ intro:'Calcium metal reacts with excess hydrochloric acid. The solution is made up to 250 cm³ and 25.0 cm³ aliquots are titrated with NaOH (phenolphthalein). The titre lets you calculate how much acid was used, and so the mass of calcium.',
+ think:'What if the calcium has an oxide layer? Which direction would the error go, and how big a titre do you need to keep the uncertainty low?',
+ P:[{k:'m',n:'Calcium mass',u:'g',min:.1,max:.5,st:.05,d:.3},{k:'c',n:'HCl concentration',u:'mol dm⁻³',min:.5,max:2,st:.25,d:1},{k:'v',n:'HCl volume',u:'cm³',min:25,max:100,st:25,d:50},{k:'cn',n:'NaOH concentration',u:'mol dm⁻³',min:.05,max:.2,st:.05,d:.1},{k:'ox',n:'Oxide layer on calcium (CaO)',u:'% by mass',min:0,max:20,st:5,d:0}],
+ D:[{k:'tit',n:'Titre of NaOH',u:'cm³'},{k:'calc',n:'Calculated mass of calcium',u:'g'},{k:'err',n:'Percentage error in calculated mass',u:'%'}],
+ f:p=>{const nH=p.c*p.v/1e3,nC=p.m*(1-p.ox/100)/40.08+p.m*p.ox/100/56.08,ex=nH-2*nC;if(ex<=0)return{tit:0,calc:0,err:0,w:'Acid is the limiting reagent, so there is no excess to titrate.'};const tt=ex/10/p.cn*1e3,tit=Math.round((tt+.05*rn())/.05)*.05,calc=(nH-tit*p.cn/100)/2*40.08;return{tit:rd(tit,2),calc:rd(calc,4),err:rd((calc-p.m)/p.m*100,2),w:tt>50?'Titre exceeds the 50 cm³ burette.':tt<10?'Small titre: large percentage uncertainty.':''}},
+ fr:()=>['#f7f7f2','#f7f7f2','#ee93bd'],
+ L:[['RSC: Back titration methodology','https://www.google.com/search?q=https://edu.rsc.org/experiments/determining-the-percentage-purity-of-calcium-carbonate/743.article'],['Standard back-titration protocol (LibreTexts)','https://www.google.com/search?q=https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/General_Chemistry_Labs/Online_Chemistry_Lab_Manual/Chem_10_Experiments/10%253A_Quantitative_Analysis_by_Titration_(Experiment)']]},
+{id:'e4',n:'Temperature effects on equilibrium (Kc)',sk:/iron|thiocyanate|fescn|equilibri|kc/,
+ intro:'Iron(III) ions and thiocyanate ions form the blood-red FeSCN²⁺ complex. A colorimeter at 447 nm gives its concentration, so Kc can be found at different temperatures. A plot of ln Kc against 1/T gives the enthalpy change.',
+ think:'Is the forward reaction endothermic or exothermic? Predict what Le Châtelier says, then see whether ln Kc against 1/T agrees.',
+ P:[{k:'temp',n:'Temperature',u:'°C',min:5,max:60,st:5,d:25},{k:'fe',n:'Initial Fe³⁺ concentration',u:'mmol dm⁻³',min:1,max:10,st:1,d:5},{k:'scn',n:'Initial SCN⁻ concentration',u:'mmol dm⁻³',min:.1,max:.5,st:.1,d:.2}],
+ D:[{k:'A',n:'Absorbance at 447 nm',u:'AU'},{k:'K',n:'Equilibrium constant Kc',u:'dm³ mol⁻¹',rate:1,th:1}],
+ f:p=>{const T=p.temp+273.15,a=1000*Math.exp(20000/R8*(1/T-1/298.15))/1e3,b=a*(p.fe+p.scn)+1,x=(b-Math.sqrt(b*b-4*a*a*p.fe*p.scn))/(2*a),A=Math.max(.001,4.7*x+.004*rn()),xm=A/4.7,K=xm/((p.fe-xm)*(p.scn-xm))*1e3;return{A:rd(A,3),K:rd(K,0),w:A>1?'Absorbance above 1.0 is unreliable (Beer-Lambert deviates).':A<.1?'Absorbance below 0.1 gives a noisy Kc.':''}},
+ fr:(p,r)=>['#f6efb5',mix('#f6efb5','#b3121e',Math.min(1,r.A/1.2))],
+ L:[['Fe(III)-thiocyanate Kc vs temperature (LibreTexts)','https://www.google.com/search?q=https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/General_Chemistry_Labs/Online_Chemistry_Lab_Manual/Chem_12_Experiments/03%253A_Determination_of_an_Equilibrium_Constant'],['Aspirin hydrolysis rate vs temperature (RSC)','https://www.google.com/search?q=https://edu.rsc.org/experiments/hydrolysis-of-aspirin/472.article'],['Determining activation energy (ChemEdX)','https://www.google.com/search?q=https://www.chemedx.org/article/determining-activation-energy-reaction']]}];
+const T0=(k,n,u,min,max,st,d)=>({k,n,u,min,max,st,d});
+EX.push(
+{g:'Activation energy',id:'a1',n:'Activation energy: thiosulfate and acid (disappearing cross)',sk:/thiosulfate|cross|sulfur|hcl|hydrochloric/,
+ intro:'Sodium thiosulfate reacts with hydrochloric acid to form a cloudy yellow precipitate of sulfur. The time for a cross under the flask to disappear measures the rate at each temperature.',
+ think:'Which quantity should you plot against 1/T to get a straight line? What does the gradient equal?',
+ meth:'Method: mix thiosulfate and acid in a flask on a printed cross, start timing, stop when the cross is no longer visible. Pre-warm both solutions in a water bath.',
+ P:[T0('temp','Temperature','°C',10,60,5,25),T0('th','Sodium thiosulfate concentration','mol dm⁻³',.05,.2,.05,.1),T0('hcl','Hydrochloric acid concentration','mol dm⁻³',.5,2,.5,1)],
+ D:[{k:'t',n:'Time for the cross to disappear',u:'s'},{k:'r',n:'Rate (1/t)',u:'s⁻¹',rate:1}],
+ f:p=>{const t=g(45*(.1/p.th)*(1/p.hcl)**.2/arr(p.temp,50000,25),.06);return{t:rd(t,1),r:rd(1/t,5),w:t<8?'Too fast to time reliably with a stopwatch.':t>300?'Slow: the run takes over 5 minutes.':''}},
+ fr:()=>['#eeeadb','#e4d96b']},
+{g:'Activation energy',id:'a2',n:'Activation energy: magnesium and hydrochloric acid',sk:/magnesium|mg|hydrogen|hcl|hydrochloric/,
+ intro:'Magnesium ribbon reacts with hydrochloric acid and releases hydrogen. The time to collect 30 cm³ of gas in a syringe gives the rate at different temperatures.',
+ think:'Surface area changes as the ribbon dissolves. How will you keep it the same in every trial?',
+ meth:'Method: add a measured length of cleaned ribbon to acid in a water-jacketed flask, connect a gas syringe, and time the collection of 30 cm³.',
+ P:[T0('temp','Temperature','°C',10,50,5,25),T0('hcl','Hydrochloric acid concentration','mol dm⁻³',.5,2,.5,1),T0('len','Magnesium ribbon length','cm',.5,3,.5,1.5)],
+ D:[{k:'t',n:'Time to collect 30 cm³ of H₂',u:'s'},{k:'r',n:'Rate of H₂ production (30/t)',u:'cm³ s⁻¹',rate:1}],
+ f:p=>{const r=g(.4*arr(p.temp,45000,25)*p.hcl*p.len,.05),t=30/r;return{t:rd(t,1),r:rd(r,3),w:t<10?'Too fast to time accurately.':t>300?'Slow: over 5 minutes per run.':''}},
+ fr:()=>['#e8eef3','#d3e1ec']},
+{g:'Activation energy',id:'a3',n:'Activation energy: aspirin hydrolysis (colorimetry)',sk:/aspirin|salicyl|hydrolysis/,
+ intro:'Aspirin is hydrolysed in alkaline solution to salicylate. After 10 minutes, iron(III) chloride is added and the purple complex is measured in a colorimeter. More salicylate gives a higher absorbance.',
+ think:'Absorbance after a fixed time is not the same as rate. How can you convert your readings into a rate, and when is that valid?',
+ meth:'Method: heat aspirin and NaOH to temperature, stop after 10 min by cooling, add Fe³⁺, and read absorbance at 530 nm against a calibration curve.',
+ P:[T0('temp','Temperature','°C',30,80,10,50),T0('naoh','Sodium hydroxide concentration','mol dm⁻³',.1,.5,.1,.2)],
+ D:[{k:'A',n:'Absorbance at 530 nm after 10 min',u:'AU'},{k:'r',n:'Initial rate of salicylate formation',u:'µmol dm⁻³ s⁻¹',rate:1}],
+ f:p=>{const k=5e-4*arr(p.temp,70000,50)*p.naoh/.2,A=Math.max(0,1-Math.exp(-600*k)+.004*rn());return{A:rd(A,3),r:rd(g(k*2000,.04),3),w:A<.1?'Low absorbance gives noisy results.':''}},
+ fr:(p,r)=>['#f4f0ee',mix('#f4f0ee','#6b2f8a',Math.min(1,r.A))]},
+{g:'Deducing rate law',id:'r1',n:'Rate law: iodination of propanone',sk:/propanone|acetone|iodination|iodine/,
+ intro:'Propanone reacts with iodine in acid. The brown iodine colour fades at a steady rate, and the time to go colourless gives the initial rate. Changing each concentration in turn reveals the order for each species.',
+ think:'If doubling a concentration does not change the rate, what is the order? Which species might that be here?',
+ meth:'Method: mix propanone, acid and water in a colorimeter cuvette, add iodine last, and time until the colour disappears. Change one concentration per series.',
+ P:[T0('ac','Propanone concentration','mol dm⁻³',.5,2,.5,1),T0('h','Hydrogen ion concentration','mol dm⁻³',.1,1,.1,.5),T0('i2','Iodine concentration','mmol dm⁻³',1,5,1,2),T0('temp','Temperature','°C',15,40,5,25)],
+ D:[{k:'t',n:'Time for iodine colour to disappear',u:'s'},{k:'r',n:'Initial rate of iodine consumption',u:'µmol dm⁻³ s⁻¹',rate:1}],
+ f:p=>{const t=g(p.i2/1e3/(2.5e-5*p.ac*p.h*arr(p.temp,86000,25)),.05);return{t:rd(t,1),r:rd(p.i2*1e3/t,2),w:t>600?'Slow: over 10 minutes per run.':t<20?'Too fast to time reliably.':''}},
+ fr:()=>['#c8782c','#c8782c','#f7f2e6']},
+{g:'Deducing rate law',id:'r2',n:'Rate law: crystal violet and sodium hydroxide',sk:/crystal violet|hydroxide|naoh|fading/,
+ intro:'Crystal violet loses its purple colour in alkali. A colorimeter follows its fading. When hydroxide is in large excess, the reaction behaves as first order in dye and gives a constant half-life.',
+ think:'Why does a large excess of one reactant simplify the analysis? How would you test whether the half-life is constant?',
+ meth:'Method: mix dye with excess NaOH in a cuvette, record absorbance every 10 s, and plot ln A against time to find the observed rate constant.',
+ P:[T0('oh','Hydroxide concentration','mol dm⁻³',.01,.1,.01,.05),T0('cv','Crystal violet concentration','µmol dm⁻³',5,20,5,10),T0('temp','Temperature','°C',15,40,5,25)],
+ D:[{k:'hl',n:'Half-life of the dye colour',u:'s'},{k:'k',n:'Observed rate constant',u:'s⁻¹',rate:1}],
+ f:p=>{const k=g(.3*p.oh*arr(p.temp,50000,25),.04),h=Math.LN2/k;return{hl:rd(h,1),k:rd(k,5),w:h>300?'Slow: the colour takes minutes to fade.':h<5?'Too fast to follow by hand.':''}},
+ fr:()=>['#6a2a9a','#6a2a9a','#efe9f3']},
+{g:'Deducing rate law',id:'r3',n:'Rate law: hydrogen peroxide and iodide',sk:/peroxide|iodide|ki\b|decomposition/,
+ intro:'Iodide ions catalyse the decomposition of hydrogen peroxide. Oxygen collected in a gas syringe gives the initial rate. Because iodide appears in the rate equation, it is a catalyst whose order can still be found.',
+ think:'Iodide is not used up overall. Can a catalyst appear in a rate law? What would you plot to find each order?',
+ meth:'Method: add KI to hydrogen peroxide in a flask, bung it, and record the gas volume every 5 s. The initial gradient is the rate.',
+ P:[T0('h','Hydrogen peroxide concentration','mol dm⁻³',.2,1,.2,.6),T0('ki','Potassium iodide concentration','mol dm⁻³',.02,.1,.02,.06),T0('temp','Temperature','°C',15,40,5,25)],
+ D:[{k:'r',n:'Initial rate of O₂ production',u:'cm³ s⁻¹',rate:1},{k:'v',n:'Volume of O₂ at 30 s',u:'cm³'}],
+ f:p=>{const r=g(14*p.h*p.ki*arr(p.temp,56000,25),.04),v=Math.min(100,r*27);return{r:rd(r,3),v:rd(v,1),w:v>=100?'Gas syringe (100 cm³) is full before 30 s.':r<.05?'Too slow to measure reliably.':''}},
+ fr:()=>['#e8d9a0','#b9772a']},
+{g:'Electrolysis',id:'el1',n:'Electrolysis of copper sulfate: Faraday’s laws',sk:/copper|cuso|electrolysis|sulfate/,
+ intro:'Copper is deposited on the cathode of a copper sulfate cell with copper electrodes. The mass gained depends on charge passed, but real cells lose some efficiency.',
+ think:'Faraday predicts mass depends only on current and time. Do concentration and electrode separation also matter in practice?',
+ meth:'Method: clean, dry and weigh the cathode, run at constant current for a fixed time, then rinse, dry and reweigh.',
+ P:[T0('i','Current','A',.1,1,.1,.5),T0('t','Electrolysis time','min',5,30,5,10),T0('c','Copper sulfate concentration','mol dm⁻³',.1,1,.1,.5),T0('sep','Electrode separation','cm',1,5,1,2)],
+ D:[{k:'m',n:'Mass gained by cathode',u:'g'},{k:'F',n:'Experimental Faraday constant',u:'C mol⁻¹'}],
+ f:p=>{const e=.99-.02*p.i/(p.c+.1)-.005*(p.sep-1),Q=p.i*p.t*60,m=e*Q*63.55/192970+7e-4*rn();return{m:rd(m,4),F:rd(Q*63.55/(2*m),0),w:m<.03?'Mass gain is small compared with balance precision.':''}},
+ fr:()=>['#3a8fd6','#4f9ee0']},
+{g:'Electrolysis',id:'el2',n:'Electrolysis of water: rate of gas production',sk:/water|hydrogen|electrolysis|sulfate|hofmann/,
+ intro:'Sodium sulfate solution is electrolysed in a Hofmann voltameter with inert electrodes. Hydrogen collects at the cathode. Voltage, electrolyte strength, temperature and electrode area all change the current.',
+ think:'Gas volume depends on current. Which factors change the current, and does anything change the gas per coulomb?',
+ meth:'Method: fill the voltameter with electrolyte, apply a fixed voltage, record the current, and read the hydrogen volume after 10 min.',
+ P:[T0('v','Applied voltage','V',3,12,3,6),T0('c','Electrolyte concentration','mol dm⁻³',.05,.5,.05,.2),T0('temp','Temperature','°C',15,60,5,25),T0('a','Electrode surface area','cm²',1,10,1,4)],
+ D:[{k:'v',n:'Volume of H₂ collected in 10 min',u:'cm³'},{k:'i',n:'Current',u:'mA'}],
+ f:p=>{if(p.v<=1.7)return{v:0,i:0,w:'Applied voltage is below the 1.7 V needed to split water.'};const I=g((p.v-1.7)*40*(p.c/.2)**.6*(1+.02*(p.temp-25))*(p.a/4)**.5,.03),V=I/1e3*600/192970*24000*(p.temp+273.15)/298.15;return{v:rd(V,1),i:rd(I,0),w:V>50?'The 50 cm³ tube overflows.':V<2?'Volume is too small to read accurately.':''}},
+ fr:()=>['#e8f0f7','#d6e6f3']},
+{g:'Voltaic cells',id:'v1',n:'Voltaic cell: Zn|Cu and the Nernst equation',sk:/zinc|copper|daniell|cell|nernst|emf/,
+ intro:'A zinc half-cell and a copper half-cell are joined by a salt bridge. The voltmeter reading changes with ion concentrations and temperature, as predicted by the Nernst equation.',
+ think:'Predict whether E rises or falls when you dilute Zn²⁺, then when you dilute Cu²⁺. Which graph transformation would be linear?',
+ meth:'Method: prepare half-cells by serial dilution, connect with a salt bridge soaked in KNO₃, and read the high-impedance voltmeter once it settles.',
+ P:[T0('cu','Copper(II) ion concentration','mol dm⁻³',.01,1,.01,.1),T0('zn','Zinc ion concentration','mol dm⁻³',.01,1,.01,.1),T0('temp','Temperature','°C',5,50,5,25)],
+ D:[{k:'E',n:'Cell potential',u:'V',nr:1},{k:'dE',n:'Deviation from standard EMF (1.10 V)',u:'mV'}],
+ f:p=>{const E=1.1-R8*(p.temp+273.15)/192970*Math.log(p.zn/p.cu)+.003*rn();return{E:rd(E,3),dE:rd((E-1.1)*1e3,1)}},
+ fr:()=>['#f1f5f9','#b8d4ee']},
+{g:'Voltaic cells',id:'v2',n:'Voltaic cell under load: internal resistance',sk:/load|resistance|salt bridge|internal|cell/,
+ intro:'A Zn|Cu cell delivers current through an external resistor. The voltage at the terminals drops below the EMF because of the cell’s internal resistance, which depends on the salt bridge and electrode size.',
+ think:'Terminal voltage = EMF − I × r. How could you measure r from your data? What makes it smaller?',
+ meth:'Method: connect a resistor box across the cell, record voltage and current for each resistance, and repeat with different salt bridges or electrode sizes.',
+ P:[T0('k','Salt bridge KNO₃ concentration','mol dm⁻³',.1,1,.1,.5),T0('rl','External resistance','Ω',50,1000,50,200),T0('a','Electrode surface area','cm²',2,10,2,6)],
+ D:[{k:'V',n:'Terminal voltage',u:'V'},{k:'i',n:'Current',u:'mA'}],
+ f:p=>{const r=40*Math.sqrt(.5/p.k)*Math.sqrt(6/p.a)+20,V=1.1*p.rl/(p.rl+r)+.004*rn();return{V:rd(V,3),i:rd(V/p.rl*1e3,2),w:V<.3?'Terminal voltage is very low: the load is close to the cell’s internal resistance.':''}},
+ fr:()=>['#f1f5f9','#c9d9e8']});
+EX.push(
+{g:'Optical rotation of sugars',id:'o1',n:'Optical rotation: pH, concentration and mutarotation of glucose',sk:/glucose|mutarotation|optical|rotation|polarimet|sugar|ph\b/,
+ intro:'A freshly dissolved sample of α-D-glucose rotates plane-polarised light strongly, then drifts to a lower, steady value as the α and β forms reach equilibrium (mutarotation). Acid and base both speed this up. The observed rotation also scales with concentration and tube length (Biot’s law).',
+ think:'Biot’s law says α = [α] × l × c. Which variable would you plot to test it? Mutarotation is slowest near neutral pH. Why might both acid and base catalyse it?',
+ meth:'Method: dissolve glucose in buffer of known pH, fill a polarimeter tube, and read the rotation after a set time (or at intervals). Use the same tube length and temperature each time.',
+ P:[T0('c','Glucose concentration','g per 100 cm³',2,20,2,10),T0('ph','pH of solution','pH units',1,12,1,7),T0('t','Time since dissolving','min',0,60,5,30),T0('temp','Temperature','°C',15,40,5,20),T0('l','Polarimeter tube length','dm',1,2,.5,2)],
+ D:[{k:'a',n:'Observed rotation',u:'°'},{k:'sr',n:'Specific rotation [α]',u:'° cm³ g⁻¹ dm⁻¹'}],
+ f:p=>{const k=(.012+3*10**-p.ph+300*10**(p.ph-14))*arr(p.temp,70000,20),sp=52.7+59.3*Math.exp(-k*p.t),a=sp*p.l*p.c/100+.03*rn();return{a:rd(a,2),sr:rd(a*100/(p.l*p.c),1),w:a<.3?'Reading is small compared with the ±0.05° polarimeter uncertainty.':''}},
+ fr:()=>['#f2f7fa','#e6f0f6']},
+{g:'Optical rotation of sugars',id:'o2',n:'Optical rotation: acid-catalysed inversion of sucrose',sk:/sucrose|inversion|optical|rotation|polarimet|sugar|acid|ph\b/,
+ intro:'Sucrose rotates plane-polarised light to the right (+66.5°). In acid it hydrolyses to glucose and fructose, and the mixture rotates to the left, so the reading falls and changes sign. The rate depends on pH, temperature and time.',
+ think:'The rotation moves from positive to negative. How can you use the starting and final readings to find the fraction of sucrose left at any time, and so the order with respect to sucrose and H⁺?',
+ meth:'Method: mix sucrose with acid of known pH, place in a thermostatted polarimeter tube, and read the rotation at fixed intervals until it stops changing.',
+ P:[T0('c','Sucrose concentration','g per 100 cm³',5,30,5,20),T0('ph','pH of solution','pH units',1,6,1,1),T0('t','Time since mixing','min',0,120,10,30),T0('temp','Temperature','°C',20,45,5,25),T0('l','Polarimeter tube length','dm',1,2,.5,2)],
+ D:[{k:'a',n:'Observed rotation',u:'°'},{k:'sr',n:'Apparent specific rotation [α]',u:'° cm³ g⁻¹ dm⁻¹'}],
+ f:p=>{const k=(.0005+.9*10**-p.ph)*arr(p.temp,108000,25),sp=-20+86.5*Math.exp(-k*p.t),a=sp*p.l*p.c/100+.03*rn();return{a:rd(a,2),sr:rd(a*100/(p.l*p.c),1),w:Math.abs(a)<.3?'Reading is small compared with the ±0.05° polarimeter uncertainty.':''}},
+ fr:()=>['#f6f3e4','#efe9cc']});
+const CAB=['#e0245e','#d03a82','#a357c8','#6b63d6','#3f86c9','#2fa59a','#9bb53a'];
+EX.push(
+{g:'Everyday chemistry (low cost)',id:'c1',n:'Vitamin C in fruit juice: storage temperature and time',sk:/vitamin|ascorbic|juice|dcpip|titrat/,
+ intro:'Ascorbic acid reduces the blue dye DCPIP to a colourless form. The titre of DCPIP needed to reach the endpoint measures how much vitamin C remains in juice after storage.',
+ think:'Vitamin C is oxidised by air, faster when warm. Is the loss first order? How would you test that from your data?',
+ tip:'Calibrate with standard ascorbic acid solutions, repeat each titration until concordant, and fit a first-order decay so you can compare rate constants and estimate Ea from the temperature series.',
+ meth:'Method: store identical juice samples at set temperatures, titrate a fixed volume against DCPIP until the blue colour persists, and compare with a calibration made from ascorbic acid.',
+ P:[T0('temp','Storage temperature','°C',5,60,5,20),T0('d','Storage time','days',0,14,2,4),T0('v','Volume of juice titrated','cm³',5,25,5,10),T0('cd','DCPIP concentration','mol dm⁻³',.0005,.002,.0005,.001)],
+ D:[{k:'tit',n:'Titre of DCPIP',u:'cm³'},{k:'vc',n:'Vitamin C content',u:'mg per 100 cm³'}],
+ f:p=>{const C=45*Math.exp(-.06*arr(p.temp,60000,20)*p.d),tt=C*p.v/(100*176.12*p.cd),tit=Math.max(0,Math.round((tt+.05*rn())/.05)*.05);return{tit:rd(tit,2),vc:rd(tit*p.cd*176.12/p.v*100,1),w:tit>50?'Titre exceeds the 50 cm³ burette.':tit<5?'Small titre: large percentage uncertainty.':''}},
+ fr:()=>['#e8b25c','#9fb4d8']},
+{g:'Everyday chemistry (low cost)',id:'c2',n:'Household bleach: effect of light and heat on stability',sk:/bleach|hypochlorite|naocl|iodometric|thiosulfate/,
+ intro:'Sodium hypochlorite in bleach slowly decomposes. Adding excess iodide releases iodine in proportion to the hypochlorite, and the iodine is titrated with thiosulfate.',
+ think:'Which matters more, heat or light? How would you separate the two effects in one investigation?',
+ tip:'Design a factorial comparison (light and dark, at different temperatures), use a standardised thiosulfate, and compare the shelf-life of different bleaches with a half-life calculation.',
+ meth:'Method: dilute 1:10, take a 10 cm³ aliquot, add excess KI and acid, and titrate the iodine with 0.100 mol dm⁻³ thiosulfate using starch near the endpoint.',
+ P:[T0('temp','Storage temperature','°C',5,50,5,20),T0('lt','Daily light exposure','h per day',0,12,2,4),T0('w','Storage time','weeks',0,12,2,4)],
+ D:[{k:'tit',n:'Titre of thiosulfate',u:'cm³'},{k:'pc',n:'Sodium hypochlorite content',u:'% w/v'}],
+ f:p=>{const C=5*Math.exp(-.02*arr(p.temp,80000,20)*(1+.25*p.lt)*p.w),tit=Math.max(0,Math.round((C*200/74.44+.05*rn())/.05)*.05);return{tit:rd(tit,2),pc:rd(tit*74.44/200,2),w:tit<5?'Small titre: large percentage uncertainty.':''}},
+ fr:()=>['#7a3b10','#f5f0c8']},
+{g:'Everyday chemistry (low cost)',id:'c3',n:'Bleaching of food dye: rate law and Beer-Lambert',sk:/dye|bleach|hypochlorite|colorimet|absorbance/,
+ intro:'Bleach destroys the colour of food dye. With bleach in large excess, the absorbance of the dye falls exponentially, so you can find the order with respect to each reactant.',
+ think:'If dye concentration changes but the fading time does not, what does that say about the order? How does absorbance connect to concentration?',
+ tip:'Verify Beer-Lambert with a dye calibration first. Then plot ln A against time for each bleach concentration to get kobs, and plot kobs against bleach concentration to find the order.',
+ meth:'Method: mix dye and diluted bleach in a cuvette, record absorbance at the dye λmax every 15 s, and time the fall to 10% of the starting absorbance.',
+ P:[T0('b','Bleach concentration','% v/v',1,5,1,3),T0('dye','Food dye concentration','µmol dm⁻³',10,50,10,30),T0('temp','Temperature','°C',15,40,5,25)],
+ D:[{k:'t',n:'Time for absorbance to fall to 10%',u:'s'},{k:'k',n:'Observed rate constant',u:'s⁻¹',rate:1}],
+ f:p=>{const k=g(.004*p.b*arr(p.temp,50000,25),.05),t=Math.LN10/k;return{t:rd(t,1),k:rd(k,5),w:t>600?'Slow: over 10 minutes per run.':t<20?'Too fast to measure by hand.':''}},
+ fr:()=>['#d12a4a','#d12a4a','#f6e9ea']},
+{g:'Everyday chemistry (low cost)',id:'c4',n:'Red cabbage indicator: colour, pH and pKa by colorimetry',sk:/cabbage|anthocyanin|indicator|ph\b|pka|absorbance/,
+ intro:'Red cabbage extract changes colour across the pH scale. A colorimeter turns this into numbers, and the pH at which the red and blue forms are equal gives the pKa.',
+ think:'Which wavelength follows the red form and which follows the blue form? At what pH are they equal?',
+ tip:'Use buffers instead of guessing pH, measure at two wavelengths, and plot absorbance against pH to extract the pKa. Compare the result with a literature value and discuss the second colour change.',
+ meth:'Method: add a fixed volume of extract to buffers of known pH, record absorbance at 520 nm and 600 nm, and plot against pH.',
+ P:[T0('ph','Buffer pH','pH units',1,12,1,7),T0('v','Volume of extract per 10 cm³','cm³',1,5,1,2)],
+ D:[{k:'a5',n:'Absorbance at 520 nm (red form)',u:'AU'},{k:'a6',n:'Absorbance at 600 nm (blue form)',u:'AU'}],
+ f:p=>{const r=1/(1+10**(p.ph-3.8)),b=1/(1+10**(3.8-p.ph))/(1+10**(p.ph-9.5)),a5=(.48*r+.12*b)*p.v/2+.005*rn(),a6=(.02*r+.35*b)*p.v/2+.005*rn(),m=Math.max(a5,a6);return{a5:rd(Math.max(0,a5),3),a6:rd(Math.max(0,a6),3),w:m>1?'Absorbance above 1.0 is unreliable: dilute the extract.':m<.05?'Very low absorbance: use more extract.':''}},
+ fr:p=>{const x=(p.ph-1)/11*6,i=Math.min(5,Math.floor(x));return['#f3eef2',mix(CAB[i],CAB[i+1],x-i)]}},
+{g:'Everyday chemistry (low cost)',id:'c5',n:'Catalase in potato: temperature, pH and substrate',sk:/catalase|potato|enzyme|peroxide|oxygen/,
+ intro:'Catalase in potato breaks down hydrogen peroxide to oxygen. Rate rises with temperature, then the enzyme denatures. It also has an optimum pH.',
+ think:'Why does rate fall at high temperature even though collisions are more frequent? What is a sensible way to keep the amount of potato the same?',
+ tip:'Do a preliminary trial to select ranges, use grated potato by mass, and show the optimum temperature or pH with finer steps near the peak. Discuss denaturation in terms of bonding changes.',
+ meth:'Method: add grated potato to buffered peroxide in a flask, bung it, and collect oxygen in a gas syringe for 60 s. Use a water bath for each temperature.',
+ P:[T0('temp','Temperature','°C',10,70,10,30),T0('ph','Buffer pH','pH units',3,11,1,7),T0('m','Mass of potato','g',1,5,1,2),T0('h','Hydrogen peroxide concentration','% w/v',1,6,1,3)],
+ D:[{k:'v',n:'Volume of O₂ at 60 s',u:'cm³'},{k:'r',n:'Initial rate of O₂ production',u:'cm³ s⁻¹'}],
+ f:p=>{const r=g(.35*p.m*(p.h/3)**.7*arr(p.temp,40000,30)/(1+Math.exp((p.temp-45)/3))*Math.exp(-(((p.ph-7)/2.2)**2)),.05),v=Math.min(100,r*48);return{v:rd(v,1),r:rd(r,3),w:v>=100?'Gas syringe (100 cm³) is full before 60 s.':v<1?'Almost no gas: enzyme activity is too low to measure.':''}},
+ fr:()=>['#f3e9c8','#efe2b0']},
+{g:'Energetics, solubility and conductivity',id:'c6',n:'Enthalpy of solution of ammonium chloride (calorimetry)',sk:/enthalpy|ammonium|calorimet|dissol|solution/,
+ intro:'Ammonium chloride dissolves endothermically, so the temperature of the solution falls. The temperature change, water mass and moles of salt give ΔH of solution.',
+ think:'Heat enters from the surroundings during the experiment. How would you correct for it, and how does the dissolving limit affect your results?',
+ tip:'Plot temperature against time and extrapolate to the moment of mixing to correct for heat exchange. Compare with the literature ΔH and explain each systematic error quantitatively.',
+ meth:'Method: record the temperature of water in a lidded polystyrene cup for 2 min, add the salt, stir, and record every 15 s. Extrapolate to find ΔT.',
+ P:[T0('m','Mass of ammonium chloride','g',1,10,1,4),T0('v','Volume of water','cm³',25,100,25,50),T0('ti','Initial temperature','°C',15,35,5,20)],
+ D:[{k:'dt',n:'Temperature change',u:'°C'},{k:'dh',n:'Experimental ΔH of solution',u:'kJ mol⁻¹'}],
+ f:p=>{const md=Math.min(p.m,.35*p.v),n=md/53.49,dt=-(n*14800/(p.v*4.18))*(.95-.003*Math.abs(p.ti-22))+.15*rn();return{dt:rd(dt,2),dh:rd(p.v*4.18*Math.abs(dt)/(p.m/53.49)/1e3,1),w:p.m>.35*p.v?'Not all of the salt dissolves (solubility limit), so ΔH per mole will be too low.':Math.abs(dt)<1?'Temperature change is small compared with the ±0.2 °C uncertainty.':''}},
+ fr:()=>['#e6eef5','#cddbe8']},
+{g:'Energetics, solubility and conductivity',id:'c7',n:'Thermometric titration of vinegar',sk:/vinegar|thermometric|neutralis|acetic|enthalpy|titrat/,
+ intro:'Sodium hydroxide is added to vinegar in a polystyrene cup. The temperature rises until all the acid has reacted, then falls as cooler NaOH dilutes the mixture. The peak shows the equivalence point.',
+ think:'Why does the temperature fall after the peak? How can the maximum be found accurately from two straight lines?',
+ tip:'Draw two best-fit lines through the rising and falling parts and find where they cross. Use this for the acetic acid concentration, and compare with a conventional titration.',
+ meth:'Method: add 25 cm³ of vinegar to the cup, add NaOH in measured portions, stir, and record the highest temperature after each addition.',
+ P:[T0('vn','Volume of NaOH added','cm³',0,40,5,20),T0('cn','NaOH concentration','mol dm⁻³',.5,2,.5,1),T0('vin','Acetic acid in vinegar','% w/v',3,8,1,5)],
+ D:[{k:'dt',n:'Temperature rise',u:'°C'},{k:'q',n:'Heat released',u:'J'}],
+ f:p=>{const nA=25*p.vin*10/60.05/1e3,n=Math.min(nA,p.vn*p.cn/1e3),dt=p.vn?n*55200*.95/((25+p.vn)*4.18)+.1*rn():0;return{dt:rd(dt,2),q:rd((25+p.vn)*4.18*dt,0),w:p.cn*40/1e3<nA?'Even 40 cm³ of this NaOH cannot reach the equivalence point.':''}},
+ fr:()=>['#f4f4f0','#f0c4bb']},
+{g:'Energetics, solubility and conductivity',id:'c8',n:'Solubility of potassium nitrate: crystallisation method',sk:/solubility|nitrate|kno|crystalli|saturat/,
+ intro:'A known mass of potassium nitrate is dissolved in a little water by heating, then cooled until crystals first appear. That temperature gives the solubility for that mass, and many masses give a solubility curve.',
+ think:'Crystals appear a few degrees below the true saturation point. How could you reduce this supercooling error, and what does it do to the curve?',
+ tip:'Plot ln(solubility) against 1/T to estimate ΔH of solution (van’t Hoff). Compare dissolving and crystallisation temperatures to quantify the supercooling error.',
+ meth:'Method: weigh KNO₃ and water into a test tube, warm until clear, then cool with stirring and record the temperature when crystals first appear. Repeat from clear to crystal.',
+ P:[T0('m','Mass of KNO₃','g',2,12,2,6),T0('w','Mass of water','g',5,20,5,10),T0('cr','Heating and cooling rate','°C min⁻¹',.5,5,.5,1)],
+ D:[{k:'tc',n:'Crystallisation temperature on cooling',u:'°C'},{k:'td',n:'Dissolving temperature on heating',u:'°C'}],
+ f:p=>{const ts=Math.log(p.m/p.w*100/15.5)/.0295;return{tc:rd(ts-(1+p.cr)+.4*rn(),1),td:rd(ts+.4*p.cr+.4*rn(),1),w:ts>85?'Saturation temperature is too high to measure safely in water.':ts<5?'Saturation temperature is below room temperature.':''}},
+ fr:()=>['#e8eef3','#f4f6f8']},
+{g:'Energetics, solubility and conductivity',id:'c9',n:'Conductivity of salt solutions: Kohlrausch’s law',sk:/conductiv|conductance|kohlrausch|electrolyte|nacl|sodium chloride/,
+ intro:'The conductivity of sodium chloride solution rises with concentration, but molar conductivity falls because ions interact more. Plotting molar conductivity against the square root of concentration gives a straight line.',
+ think:'Why does conductivity rise but molar conductivity fall? What does the intercept of Λm against √c represent?',
+ tip:'Make dilutions by serial dilution and propagate the uncertainty. Plot Λm against √c and extrapolate to infinite dilution. Check against the literature value and discuss temperature compensation.',
+ meth:'Method: prepare NaCl solutions by serial dilution, calibrate the conductivity meter, and measure each at constant temperature using the same probe depth.',
+ P:[T0('c','Sodium chloride concentration','mol dm⁻³',.005,.2,.005,.05),T0('temp','Temperature','°C',10,50,5,25)],
+ D:[{k:'k',n:'Conductivity',u:'mS cm⁻¹'},{k:'L',n:'Molar conductivity',u:'S cm² mol⁻¹'}],
+ f:p=>{const L=(126.4-88.5*Math.sqrt(p.c))*(1+.02*(p.temp-25)),k=g(L*p.c,.01);return{k:rd(k,3),L:rd(k/p.c,1)}},
+ fr:()=>['#e9f3f6','#e9f3f6']});
+EX.forEach(e=>e.g=e.g||'From your original list');
+const STEPS=['Choose','Explore','Variables','Question','Collect data','Plan'];
+const store=(()=>{
+  let mem=null,ok=false;
+  try{const k='__iap_t';localStorage.setItem(k,'1');localStorage.removeItem(k);ok=true;}catch(e){ok=false;}
+  return{
+    sandboxed:!ok,
+    get(){
+      if(ok){try{const v=localStorage.getItem('iaplan');return v?JSON.parse(v):null;}catch(e){ok=false;this.sandboxed=true;}}
+      return mem?JSON.parse(mem):null;
+    },
+    set(val){
+      const s=JSON.stringify(val);
+      mem=s;
+      if(ok){try{localStorage.setItem('iaplan',s);}catch(e){ok=false;this.sandboxed=true;renderBanner();}}
+    }
+  };
+})();
+let sbxDismissed=false,pendingConfirm=null;
+function renderBanner(){
+  const el=$('#sbxnotice');if(!el)return;
+  if(store.sandboxed&&!sbxDismissed){
+    el.innerHTML=`<div class="banner sbx np"><span>Browser storage is restricted in this embed. Your progress is kept while this tab stays open—use <b>Export JSON</b> to save a backup file.</span><button class="sec xs" data-a="dissbx">Dismiss</button></div>`;
+  }else el.innerHTML='';
+}
+function askConfirm(msg,onYes){
+  pendingConfirm={msg,onYes};
+  const el=$('#cfbox');
+  if(el){
+    el.innerHTML=`<div class="cfbar np"><span>${msg}</span><div><button class="pri xs" data-a="cfyes">Continue</button> <button class="sec xs" data-a="cfno">Cancel</button></div></div>`;
+    el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+function clearConfirm(){pendingConfirm=null;const el=$('#cfbox');if(el)el.innerHTML='';}
+let S=store.get();
+S=S||{step:0,notes:{},data:{},p:{},runs:[],tx:'raw',ty:'raw',compact:window.self!==window.top};
+const save=()=>store.set(S);
+const cur=()=>{const ex=EX.find(e=>e.id===S.ex);return ex?{ex,iv:ex.P.find(q=>q.k===S.iv),dv:ex.D.find(q=>q.k===S.dv)}:{}};
+const dec=q=>((q.st+'').split('.')[1]||'').length,fm=v=>v===0?'0':Math.abs(v)<.01||Math.abs(v)>=1e4?v.toExponential(1):+v.toPrecision(3);
+const lv=()=>{const{iv}=cur();if(!iv)return[];const n=Math.max(2,S.n||5);return Array.from({length:n},(_,i)=>rd(S.lo+(S.hi-S.lo)*i/(n-1),dec(iv)+1))};
+const sig=()=>JSON.stringify([S.ex,S.iv,S.dv,S.lo,S.hi,S.n,S.rep,S.p]);
+const nt=k=>`data-k="notes.${k}">${(S.notes[k]||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>`;
+const sl=q=>`<div class="sl"><label for="p_${q.k}">${q.n} (${q.u})</label><output>${S.p[q.k]}</output><input id="p_${q.k}" type="range" min="${q.min}" max="${q.max}" step="${q.st}" value="${S.p[q.k]}" data-k="p.${q.k}" data-d="${dec(q)+1}"></div>`;
+const beaker=`<div class="bk"><svg viewBox="0 0 120 130" role="img" aria-label="Beaker showing the reaction colour"><clipPath id="cp"><path d="M22 36H98V110Q98 120 88 120H32Q22 120 22 110Z"/></clipPath><rect id="liq" x="20" y="36" width="80" height="86" clip-path="url(#cp)" fill="#e9eef5"/><path d="M20 8V110Q20 122 32 122H88Q100 122 100 110V8" fill="none" stroke="#17212b" stroke-width="3"/></svg></div>`;
+function anim(fr){const l=$('#liq');if(!l)return;clearTimeout(window.tm);let i=0;(function s(){l.style.fill=fr[i];if(++i<fr.length)window.tm=setTimeout(s,900)})()}
+const resHTML=(ex,r)=>ex.D.map(d=>`${d.n}: <b>${r[d.k]}</b> ${d.u}`).join('<br>')+(r.w?`<div class="warn">⚠ ${r.w}</div>`:'');
+const V={
+0:()=>`<h2>Choose an experiment</h2><p class="mut">Pick the investigation you want to explore. You can switch later, but your plan will reset.</p>${[...new Set(EX.map(e=>e.g))].map(gr=>`<h3>${gr}</h3><div class="grid">${EX.filter(e=>e.g==gr).map(e=>`<button class="pick" data-a="pick" data-v="${e.id}"><b>${e.n}</b><span class="mut">${e.P.length} things you could change, ${e.D.length} things you could measure</span></button>`).join('')}</div>`).join('')}`,
+1:()=>{const{ex}=cur();return`<h2>${ex.n}</h2><p>${ex.intro}</p><div class="prompt"><b>Think:</b> ${ex.think}</div>${ex.tip?`<div class="prompt" style="background:#e8f5ee"><b>Route to a 7:</b> ${ex.tip}</div>`:''}<div class="row"><div class="card">${ex.P.map(sl).join('')}<button class="pri" data-a="try">Run trial</button> <span class="mut">Repeat runs to see how much results vary.</span><div class="res" id="out" aria-live="polite">Set your conditions and run a trial.</div></div><div class="card">${beaker}${ex.L?`<p class="mut">Protocols from your list:</p><ul class="mut" style="padding-left:18px;margin:4px 0">${ex.L.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join('')}</ul>`:`<p class="mut">${ex.meth}</p>`}</div></div><div class="prompt"><b>Before you move on:</b> change one factor at a time. Which factors have a big effect and which barely matter? Which would you be able to control in a real lab?</div><button class="pri" data-a="go" data-v="2">Choose my variables</button>`},
+2:()=>{const{ex,iv,dv}=cur(),L=iv?lv():[];const ck=iv?[...new Set(L.map(v=>ex.f({...S.p,[iv.k]:v}).w).filter(Boolean))]:[];
+return`<h2>Choose your variables</h2><div class="card"><h3 style="margin-top:0">1. What will you change? (independent variable)</h3>${ex.P.map(q=>`<label class="opt ${S.iv==q.k?'on':''}"><input type="radio" name="iv" ${S.iv==q.k?'checked':''} data-a="iv" data-v="${q.k}"><span><b>${q.n}</b><br><span class="mut">Possible range ${q.min} to ${q.max} ${q.u}</span></span></label>`).join('')}
+<h3>2. What will you measure? (dependent variable)</h3>${ex.D.map(q=>`<label class="opt ${S.dv==q.k?'on':''}"><input type="radio" name="dv" ${S.dv==q.k?'checked':''} data-a="dv" data-v="${q.k}"><span><b>${q.n}</b> <span class="mut">(${q.u})</span></span></label>`).join('')}</div>
+${iv&&dv?`<div class="card"><h3 style="margin-top:0">3. Range and repeats</h3><div class="cols"><div><label>Lowest ${iv.u}</label><input type="number" step="${iv.st}" min="${iv.min}" max="${iv.max}" value="${S.lo}" data-k="lo" data-t="n" data-r="1"></div><div><label>Highest ${iv.u}</label><input type="number" step="${iv.st}" min="${iv.min}" max="${iv.max}" value="${S.hi}" data-k="hi" data-t="n" data-r="1"></div><div><label>Number of values</label><input type="number" min="2" max="8" value="${S.n}" data-k="n" data-t="n" data-r="1"></div><div><label>Repeats per value</label><input type="number" min="1" max="6" value="${S.rep}" data-k="rep" data-t="n" data-r="1"></div></div>
+<p>Your values: <b>${L.join(', ')}</b> ${iv.u}</p>${S.n<5?'<div class="warn">Fewer than 5 values makes it hard to see a trend.</div>':''}${S.rep<3?'<div class="warn">Aim for at least 3 repeats so you can estimate uncertainty.</div>':''}${S.lo>=S.hi?'<div class="warn">Highest value must be above the lowest.</div>':''}${ck.map(w=>`<div class="warn">Feasibility check: ${w}</div>`).join('')||'<p class="good">Feasibility check: no problems found with the controlled conditions below.</p>'}
+<h3>4. What will you keep the same? (controlled variables)</h3><p class="mut">Set the fixed value and explain how you would control it in a real lab.</p>
+${ex.P.filter(q=>q.k!=iv.k).map(q=>`<div style="margin:12px 0"><label><b>${q.n}</b> (${q.u})</label><div class="cols"><input type="number" min="${q.min}" max="${q.max}" step="${q.st}" value="${S.p[q.k]}" data-k="p.${q.k}" data-t="n" data-r="1"><textarea style="min-height:44px;grid-column:1/-1" placeholder="How will you control this? (apparatus, uncertainty, method)" data-k="notes.how_${q.k}">${S.notes['how_'+q.k]||''}</textarea></div></div>`).join('')}
+<div class="prompt"><b>Reflect:</b> which uncontrolled variable could most affect your results, and how would you reduce its effect?</div><button class="pri" data-a="go" data-v="3">Write my research question</button></div>`:'<p class="mut">Choose both variables to continue.</p>'}`},
+3:()=>{const{ex,iv,dv}=cur();if(!iv||!dv)return'<p>Choose your variables first.</p><button class="pri" data-a="go" data-v="2">Go to variables</button>';
+return`<h2>Write your research question</h2><div class="card"><div class="prompt">Your IV: <b>${iv.n}</b> (${S.lo} to ${S.hi} ${iv.u}). Your DV: <b>${dv.n}</b>.</div>
+<label for="rq"><b>Research question</b></label><textarea id="rq" data-k="notes.rq" data-live="1">${S.notes.rq||''}</textarea>
+<button class="sec" data-a="starter" style="margin-top:8px">Insert starter wording</button>
+<p><b>Checklist</b></p><ul class="ck" id="ck"></ul>
+<h3>Background and prediction</h3><label><b>Chemistry behind it:</b> explain what should happen to the DV, using ideas such as collision theory, activation energy, Le Châtelier or stoichiometry.</label><textarea data-k="notes.bg">${S.notes.bg||''}</textarea>
+<label><b>Hypothesis:</b> state the direction of the trend and say why.</label><textarea data-k="notes.hyp">${S.notes.hyp||''}</textarea>
+<button class="pri" data-a="go" data-v="4" style="margin-top:12px">Test it in the virtual lab</button></div>`},
+4:()=>{const{ex,iv,dv}=cur();if(!iv||!dv)return'<p>Choose your variables first.</p><button class="pri" data-a="go" data-v="2">Go to variables</button>';
+if(S.sig!==sig()){S.data={};S.sig=sig()}const L=lv(),rep=S.rep,left=L.some((_,i)=>(S.data[i]||[]).length<rep);
+const hasNonPosX=L.some(v=>v<=0);if(S.tx=='lnx'&&hasNonPosX)S.tx='raw';
+return`<h2>Collect and process data</h2><p><i>${S.notes.rq||'(No research question written yet)'}</i></p><div class="row"><div class="card"><div class="tw"><table><tr><th>${iv.n} (${iv.u})</th>${Array.from({length:rep},(_,j)=>`<th>Trial ${j+1}</th>`).join('')}<th>Mean</th><th>SD</th><th></th></tr>${L.map((v,i)=>{const d=S.data[i]||[];return`<tr><td>${v}</td>${Array.from({length:rep},(_,j)=>`<td>${d[j]??'–'}</td>`).join('')}<td>${d.length?fm(mean(d)):'–'}</td><td>${d.length>1?fm(sd(d)):'–'}</td><td><button class="sec" data-a="run" data-v="${i}" ${d.length>=rep?'disabled':''}>Run</button></td></tr>`}).join('')}</table></div>
+<p class="mut">${dv.n} in ${dv.u}. Controlled conditions are held at your chosen values.</p><div id="rw" class="warn"></div><button class="pri" data-a="all" ${left?'':'disabled'}>Run all remaining</button> <button class="sec" data-a="clr">Clear data</button></div><div class="card">${beaker}</div></div>
+<div class="card"><h3 style="margin-top:0">Graph</h3><div class="cols"><div><label>x-axis</label><select data-k="tx" data-g="1"><option value="raw" ${S.tx=='raw'?'selected':''}>${iv.n}</option>${iv.u=='°C'?`<option value="inv" ${S.tx=='inv'?'selected':''}>1/T (K⁻¹)</option>`:''}${/mol/.test(iv.u)?`<option value="sqx" ${S.tx=='sqx'?'selected':''}>√(${iv.n})</option>`:''}${/mol/.test(iv.u)?`<option value="lnx" ${S.tx=='lnx'?'selected':''} ${hasNonPosX?'disabled':''}>ln(${iv.n})${hasNonPosX?' (requires > 0)':''}</option>`:''}</select></div><div><label>y-axis</label><select data-k="ty" data-g="1"><option value="raw" ${S.ty=='raw'?'selected':''}>${dv.n}</option><option value="inv" ${S.ty=='inv'?'selected':''}>1 / ${dv.n}</option><option value="ln" ${S.ty=='ln'?'selected':''}>ln(${dv.n})</option></select></div></div><canvas id="cv" style="margin-top:10px" role="img" aria-label="Graph of mean results"></canvas><p id="fit" class="res"></p>
+<div class="prompt"><b>Analyse:</b> describe the trend. Is the error bar bigger than the difference between neighbouring points? Would a different transformation give a straight line?</div><textarea data-k="notes.trend" placeholder="Describe your trend, compare it with your hypothesis, and note any anomalies.">${S.notes.trend||''}</textarea>
+<button class="pri" data-a="go" data-v="5" style="margin-top:12px">Build my plan</button></div>`},
+5:()=>{const{ex,iv,dv}=cur();if(!iv||!dv)return'<p>Choose your variables first.</p><button class="pri" data-a="go" data-v="2">Go to variables</button>';
+return`<h2>Plan your real investigation</h2><div class="card">${[['proc','Procedure outline: list your apparatus, quantities and the key steps to collect one data point.'],['unc','Uncertainties: what are the uncertainties of your main measuring instruments, and how will you propagate them?'],['saf','Safety: list the hazards of each chemical and the controls you will use.'],['env','Ethical and environmental: how will you dispose of waste and limit its impact?'],['ana','Data processing: what will you calculate, and which graph will you draw?'],['lim','Anticipated limitations: which sources of error or uncontrolled variables worry you most?']].map(a=>`<label style="display:block;margin-top:12px"><b>${a[1]}</b></label><textarea data-k="notes.${a[0]}">${S.notes[a[0]]||''}</textarea>`).join('')}
+<p style="margin-top:14px"><button class="pri" data-a="doc">Build plan document</button> <button class="sec" data-a="dl">Download .txt</button> <button class="sec" data-a="print">Print</button></p></div><div id="doc"></div>`}};
+function planText(){const{ex,iv,dv}=cur();if(!ex||!iv||!dv)return'';const n=S.notes,L=lv(),t=(h,b)=>`${h}\n${b||'(not written yet)'}\n\n`;
+return`IB CHEMISTRY IA PLAN (by Vee Kummari)\nExperiment: ${ex.n}\n\n`+t('RESEARCH QUESTION',n.rq)+t('BACKGROUND',n.bg)+t('HYPOTHESIS',n.hyp)+t('INDEPENDENT VARIABLE',`${iv.n} (${iv.u}): ${L.join(', ')}; ${S.rep} repeats each`)+t('DEPENDENT VARIABLE',`${dv.n} (${dv.u})`)+t('CONTROLLED VARIABLES',ex.P.filter(q=>q.k!=iv.k).map(q=>`- ${q.n}: ${S.p[q.k]} ${q.u}. Control: ${n['how_'+q.k]||'(not written yet)'}`).join('\n'))+'\n\n'+t('PROCEDURE',n.proc)+t('UNCERTAINTIES',n.unc)+t('SAFETY',n.saf)+t('ETHICAL AND ENVIRONMENTAL',n.env)+t('DATA PROCESSING',n.ana)+t('LIMITATIONS',n.lim)+t('PILOT TREND (SIMULATION)',n.trend)+'Note: simulated data is for planning only. Collect your own real data for the IA.'}
+function checks(){const{ex,iv,dv}=cur(),q=(S.notes.rq||'').toLowerCase().trim(),w=o=>o.n.toLowerCase().split(/[\s(]/)[0];
+const c=[[/^(how|what|to what extent|does|is|which)/.test(q),'Starts as a question (how, what, to what extent)'],[q.endsWith('?'),'Ends with a question mark'],[q.includes(w(iv)),`Names the independent variable (${iv.n.toLowerCase()})`],[q.includes(w(dv)),`Names the dependent variable (${dv.n.toLowerCase()})`],[/\d/.test(q),'Gives a range or condition with units (numbers)'],[ex.sk.test(q),'Names the chemical system'],[q.split(/\s+/).length>=12&&q.split(/\s+/).length<=45,'Focused: about 12–45 words']];
+$('#ck').innerHTML=c.map(x=>`<li><span class="x ${x[0]?'good':'bad'}">${x[0]?'✓':'○'}</span>${x[1]}</li>`).join('')}
+function draw(){const cv=$('#cv');if(!cv)return;const{iv,dv}=cur(),L=lv(),ctx=cv.getContext('2d');
+const tX=v=>S.tx=='inv'?1/(v+273.15):S.tx=='sqx'?Math.sqrt(v):S.tx=='lnx'?Math.log(v):v,tY=v=>S.ty=='inv'?1/v:S.ty=='ln'?Math.log(v):v;
+const xl=S.tx=='inv'?'1/T (K⁻¹)':S.tx=='sqx'?'√('+iv.n+')':S.tx=='lnx'?'ln('+iv.n+')':iv.n+' ('+iv.u+')',yl=S.ty=='inv'?'1 / '+dv.n:S.ty=='ln'?'ln('+dv.n+')':dv.n+' ('+dv.u+')';
+const pts=[];L.forEach((v,i)=>{const d=(S.data[i]||[]).map(tY).filter(Number.isFinite);const x=tX(v);if(d.length&&Number.isFinite(x))pts.push({x,y:mean(d),e:sd(d)})});
+const W=cv.clientWidth||600,H=cv.clientHeight||320,dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+const fit=$('#fit');ctx.font='12px system-ui,sans-serif';ctx.fillStyle='#5a6672';
+if(!pts.length){ctx.textAlign='center';ctx.fillText('Run some trials to see your graph.',W/2,H/2);if(fit)fit.textContent='No data yet.';return}
+const ml=64,mr=16,mt=14,mb=48,xs=pts.map(p=>p.x),ys=pts.flatMap(p=>[p.y-p.e,p.y+p.e]);
+let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);if(x0==x1){x0-=1;x1+=1}if(y0==y1){y0-=1;y1+=1}
+const px=(x1-x0)*.05,py=(y1-y0)*.08;x0-=px;x1+=px;y0-=py;y1+=py;
+const X=x=>ml+(x-x0)/(x1-x0)*(W-ml-mr),Y=y=>H-mb-(y-y0)/(y1-y0)*(H-mt-mb);
+ctx.strokeStyle='#d3d9e0';ctx.lineWidth=1;ctx.textAlign='center';
+for(let i=0;i<=5;i++){const x=x0+(x1-x0)*i/5,y=y0+(y1-y0)*i/5;ctx.beginPath();ctx.moveTo(X(x),mt);ctx.lineTo(X(x),H-mb);ctx.moveTo(ml,Y(y));ctx.lineTo(W-mr,Y(y));ctx.stroke();ctx.fillText(fm(x),X(x),H-mb+16);ctx.textAlign='right';ctx.fillText(fm(y),ml-6,Y(y)+4);ctx.textAlign='center'}
+ctx.strokeStyle='#17212b';ctx.beginPath();ctx.moveTo(ml,mt);ctx.lineTo(ml,H-mb);ctx.lineTo(W-mr,H-mb);ctx.stroke();
+ctx.fillStyle='#17212b';ctx.fillText(xl,(ml+W-mr)/2,H-8);ctx.save();ctx.translate(14,(mt+H-mb)/2);ctx.rotate(-Math.PI/2);ctx.fillText(yl,0,0);ctx.restore();
+let txt='';
+if(pts.length>=2){const mx=mean(xs),my=mean(pts.map(p=>p.y)),sxx=xs.reduce((s,x)=>s+(x-mx)**2,0),sxy=pts.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0);
+if(sxx>0){const m=sxy/sxx,b=my-m*mx,sst=pts.reduce((s,p)=>s+(p.y-my)**2,0),sse=pts.reduce((s,p)=>s+(p.y-(m*p.x+b))**2,0),r2=sst?1-sse/sst:1;
+ctx.strokeStyle='#3b3fc4';ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(X(x0),Y(m*x0+b));ctx.lineTo(X(x1),Y(m*x1+b));ctx.stroke();ctx.setLineDash([]);
+txt=`Best-fit line: y = ${(+m.toPrecision(4))}x ${b<0?'−':'+'} ${Math.abs(+b.toPrecision(4))}, R² = ${r2.toFixed(4)}. `+(r2>.98?'Very close to linear.':r2>.9?'Roughly linear: check for curvature.':'Not very linear: try another transformation.')}}
+ctx.strokeStyle='#17212b';ctx.fillStyle='#3b3fc4';
+pts.forEach(p=>{if(p.e>0){ctx.beginPath();ctx.moveTo(X(p.x),Y(p.y-p.e));ctx.lineTo(X(p.x),Y(p.y+p.e));ctx.moveTo(X(p.x)-4,Y(p.y-p.e));ctx.lineTo(X(p.x)+4,Y(p.y-p.e));ctx.moveTo(X(p.x)-4,Y(p.y+p.e));ctx.lineTo(X(p.x)+4,Y(p.y+p.e));ctx.stroke()}ctx.beginPath();ctx.arc(X(p.x),Y(p.y),4,0,6.2832);ctx.fill()});
+if(fit)fit.textContent=(txt||'Need at least two points for a fit.')+' Error bars show ±1 SD of the trials.'}
+function render(){document.body.classList.toggle('compact',!!S.compact);const cb=$('#cmpbtn');if(cb)cb.textContent=S.compact?'Full header':'Compact header';renderBanner();const nav=$('#nav');nav.innerHTML=STEPS.map((s,i)=>`<button class="${i==S.step?'on':''}" data-a="go" data-v="${i}" ${i&&!S.ex?'disabled':''}>${i+1}. ${s}</button>`).join('');$('#app').innerHTML=V[S.step]();save();if(S.step==3)checks();if(S.step==4)draw();try{window.scrollTo(0,0)}catch(e){}}
+const act={go:v=>{clearConfirm();S.step=+v;render()},
+pick:v=>{const apply=()=>{clearConfirm();const ex=EX.find(e=>e.id==v);S={step:1,ex:v,notes:S.ex==v?S.notes:{},data:{},p:Object.fromEntries(ex.P.map(q=>[q.k,q.d])),tx:'raw',ty:'raw',compact:S.compact};render()};if(S.ex&&S.ex!=v)askConfirm('Switching experiments resets your current plan. Continue?',apply);else apply()},
+try:()=>{const{ex}=cur(),r=ex.f(S.p);$('#out').innerHTML=resHTML(ex,r);anim(ex.fr(S.p,r))},
+iv:v=>{const q=cur().ex.P.find(q=>q.k==v);S.iv=v;S.tx='raw';S.ty='raw';S.lo=q.min;S.hi=q.max;S.n=5;S.rep=3;render()},dv:v=>{S.dv=v;render()},
+starter:()=>{const{ex,iv,dv}=cur(),apply=()=>{clearConfirm();S.notes.rq=`How does changing the ${iv.n.toLowerCase()} from ${S.lo} to ${S.hi} ${iv.u} affect the ${dv.n.toLowerCase()} in the ${ex.n.toLowerCase()} system?`;render()};if(S.notes.rq&&S.notes.rq.trim())askConfirm('Replace your current research question wording with the starter?',apply);else apply()},
+run:v=>{const{ex,iv,dv}=cur(),r=ex.f({...S.p,[iv.k]:lv()[v]});(S.data[v]=S.data[v]||[]).push(r[dv.k]);S.lastw=r.w;anim(ex.fr({...S.p,[iv.k]:lv()[v]},r));render();$('#rw').textContent=r.w?'⚠ '+r.w:''},
+all:()=>{const{ex,iv,dv}=cur();let w='';lv().forEach((v,i)=>{S.data[i]=S.data[i]||[];while(S.data[i].length<S.rep){const r=ex.f({...S.p,[iv.k]:v});S.data[i].push(r[dv.k]);w=r.w||w}});render();$('#rw').textContent=w?'⚠ '+w:''},
+clr:()=>{S.data={};render()},
+doc:()=>{$('#doc').innerHTML=`<div class="pre">${planText().replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`},
+dl:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([planText()],{type:'text/plain'}));a.download='IA_plan.txt';a.click()},
+print:()=>{act.doc();window.print()},
+expjson:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download=`IA_planner_${S.ex||'backup'}.json`;a.click()},
+impjson:()=>{const f=$('#jfile');if(f){f.value='';f.click();}},
+compact:()=>{S.compact=!S.compact;render()},
+dissbx:()=>{sbxDismissed=true;renderBanner()},
+cfyes:()=>{if(pendingConfirm&&pendingConfirm.onYes)pendingConfirm.onYes();},
+cfno:()=>{clearConfirm();}};
+$('#jfile').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const parsed=JSON.parse(r.result);
+      if(!parsed||typeof parsed!=='object'||!('step' in parsed))throw new Error('Invalid format');
+      S={step:0,notes:{},data:{},p:{},runs:[],tx:'raw',ty:'raw',...parsed};
+      clearConfirm();render();
+    }catch(err){
+      askConfirm('Could not read that JSON backup file. Please select a valid IA Planner backup.',()=>clearConfirm());
+    }
+  };
+  r.readAsText(file);
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&b.tagName!='INPUT')act[b.dataset.a](b.dataset.v)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a)act[t.dataset.a](t.dataset.v);else if(t.dataset.g){draw()}else if(t.dataset.r){render()}});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;let v=t.value;if(t.dataset.t=='n'){if(v==='')return;v=+v;if(!Number.isFinite(v))return}else if(t.dataset.d)v=rd(v,t.dataset.d);const ks=k.split('.');if(ks.length==2)S[ks[0]][ks[1]]=v;else S[k]=v;if(t.type=='range')t.previousElementSibling.textContent=v;if(t.dataset.live)checks();save()});
+render();
+</script></body></html>
